@@ -4,7 +4,7 @@
 
 <p>Self-hosted, end-to-end encrypted sync server and web app for LonoSync</p>
 
-<p><a href="https://github.com/LonoxX/LonoSync-Server/issues/new"><img src="docs/images/icons/bug.svg" width="14" height="14" alt=""> Report Bug</a> · <a href="https://github.com/sponsors/LonoxX"><img src="docs/images/icons/heart.svg" width="14" height="14" alt=""> Support me</a> · <a href="https://ko-fi.com/lonoxx"><img src="docs/images/icons/coffee.svg" width="14" height="14" alt=""> Ko-fi</a> · <a href="https://buymeacoffee.com/lonoxx"><img src="docs/images/icons/pizza.svg" width="14" height="14" alt=""> Buy me a Pizza</a></p>
+<p><a href="https://github.com/LonoxX/LonoSync-Server/issues/new">Report Bug</a> · <a href="https://github.com/sponsors/LonoxX">Support me</a> · <a href="https://ko-fi.com/lonoxx">Ko-fi</a> · <a href="https://buymeacoffee.com/lonoxx">Buy me a Pizza</a></p>
 
 <p>
 <img src="https://img.shields.io/github/v/release/LonoxX/LonoSync-Server" alt="GitHub Release">
