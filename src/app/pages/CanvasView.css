@@ -1,0 +1,223 @@
+.canvas-view {
+  --cv-bg: #1e1e1e;
+  --cv-dot: rgb(255 255 255 / 0.09);
+  --cv-card: #262626;
+  --cv-line: #3f3f46;
+  --cv-text: #dadada;
+  --cv-muted: #9a9a9a;
+  --cv-edge: #8a8a8a;
+  --cv-ui: #2b2b2f;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--cv-text);
+  background: var(--cv-bg);
+}
+.canvas-view[data-theme="light"] {
+  --cv-bg: #fafafa;
+  --cv-dot: rgb(0 0 0 / 0.1);
+  --cv-card: #ffffff;
+  --cv-line: #d4d4d8;
+  --cv-text: #222222;
+  --cv-muted: #6b6b6b;
+  --cv-edge: #8f8f8f;
+  --cv-ui: #ececf1;
+  --foreground: 0 0% 13%;
+  --muted-foreground: 0 0% 40%;
+  --muted: 0 0% 94%;
+  --border: 0 0% 85%;
+  --card: 0 0% 100%;
+  --primary: 221 83% 45%;
+  color-scheme: light;
+}
+
+.canvas-viewport {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  background-image: radial-gradient(circle, var(--cv-dot) 1px, transparent 1.2px);
+}
+.canvas-viewport:active { cursor: grabbing; }
+.canvas-viewport:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: -2px; }
+
+.canvas-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.canvas-edges {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.canvas-edges g { --edge-color: var(--cv-edge); }
+.canvas-edges path { fill: none; stroke: var(--edge-color); stroke-width: 3; stroke-linecap: round; }
+.canvas-edges polygon { fill: var(--edge-color); }
+
+.canvas-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 240px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--cv-text);
+  background: var(--cv-bg);
+}
+
+.canvas-card,
+.canvas-group {
+  --node-color: var(--cv-line);
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.canvas-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--node-color);
+  border-radius: 8px;
+  background: var(--cv-card);
+}
+.canvas-card.is-colored { background: color-mix(in srgb, var(--node-color) 10%, var(--cv-card)); }
+
+.canvas-card-title {
+  flex: none;
+  padding: 8px 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.canvas-card-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px;
+  overscroll-behavior: contain;
+}
+
+.canvas-file .canvas-card-body { padding: 0; display: grid; place-items: center; }
+.canvas-file.is-image { border-color: transparent; background: transparent; }
+.canvas-file.is-image.is-colored { border-color: var(--node-color); }
+.canvas-file .lonosync-media,
+.canvas-file img,
+.canvas-file video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.canvas-file audio { width: calc(100% - 24px); }
+.canvas-file .lonosync-media-file { display: flex; flex-direction: column; gap: 8px; width: 100%; height: 100%; padding: 12px; }
+.canvas-file .lonosync-media-file object { flex: 1; width: 100%; border: 0; }
+.canvas-view .lonosync-media-pending,
+.canvas-view .lonosync-media-error { padding: 12px; font-size: 13px; color: var(--cv-muted); }
+.canvas-view .lonosync-media-error { color: hsl(var(--destructive)); }
+
+.canvas-link .canvas-card-body { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.canvas-link-icon { width: 18px; height: 18px; color: var(--cv-muted); }
+.canvas-link-host { font-weight: 600; }
+.canvas-link-url { font-size: 13px; color: hsl(var(--primary)); word-break: break-all; }
+
+.canvas-missing .canvas-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--cv-muted);
+}
+.canvas-missing svg { width: 28px; height: 28px; }
+.canvas-missing span { color: var(--cv-text); word-break: break-word; }
+
+.canvas-group {
+  border: 2px solid var(--node-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--node-color) 6%, transparent);
+}
+.canvas-group-bg { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; }
+.canvas-group-bg .lonosync-media,
+.canvas-group-bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.canvas-group-bg.is-ratio img { object-fit: contain; }
+.canvas-group-label {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cv-text);
+  background: color-mix(in srgb, var(--node-color) 25%, var(--cv-bg));
+}
+
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cv-muted);
+}
+
+.canvas-header {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px 6px 8px;
+  border-radius: 8px;
+  background: var(--cv-ui);
+}
+.canvas-header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.canvas-toolbar {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--cv-ui);
+}
+.canvas-toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.canvas-toolbar button:hover { background: color-mix(in srgb, var(--cv-text) 10%, transparent); }
+.canvas-toolbar button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 1px; }
+.canvas-toolbar svg { width: 18px; height: 18px; }
+.canvas-zoom { min-width: 56px; }

@@ -1,0 +1,21 @@
+export const env = {
+  PORT: Number(process.env.PORT ?? 8787),
+  JWT_SECRET: process.env.JWT_SECRET ?? '',
+  JWT_TTL: process.env.JWT_TTL ?? '30d',
+  S3: {
+    endpoint: process.env.S3_ENDPOINT ?? 'http://localhost:9000',
+    region: process.env.S3_REGION ?? 'us-east-1',
+    bucket: process.env.S3_BUCKET ?? 'lonosync',
+    accessKey: process.env.S3_ACCESS_KEY ?? '',
+    secretKey: process.env.S3_SECRET_KEY ?? '',
+    forcePathStyle: (process.env.S3_FORCE_PATH_STYLE ?? 'true') === 'true',
+  },
+  CHANGELOG_RETENTION_DAYS: Number(process.env.CHANGELOG_RETENTION_DAYS ?? 365),
+  TOMBSTONE_RETENTION_DAYS: Number(process.env.TOMBSTONE_RETENTION_DAYS ?? 30),
+  REGISTRATION_ENABLED: (process.env.REGISTRATION_ENABLED ?? 'true') !== 'false',
+  STORAGE_QUOTA_BYTES: Number(process.env.STORAGE_QUOTA_BYTES ?? 0),
+  PREMIUM_QUOTA_BYTES: Number(process.env.PREMIUM_QUOTA_BYTES ?? 0),
+  ADMIN_USERNAME: process.env.ADMIN_USERNAME || undefined,
+  VERSION_HISTORY_MAX: Number(process.env.VERSION_HISTORY_MAX ?? 25),
+  WEB_DIR: process.env.WEB_DIR || 'dist',
+};

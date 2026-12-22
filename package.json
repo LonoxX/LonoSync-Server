@@ -1,0 +1,82 @@
+{
+  "name": "lonosync-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted sync server for end-to-end encrypted Obsidian vaults",
+  "license": "AGPL-3.0-only",
+  "author": "LonoxX <contact@lonoxx.me>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LonoxX/LonoSync-Server.git"
+  },
+  "homepage": "https://github.com/LonoxX/LonoSync-Server",
+  "bugs": "https://github.com/LonoxX/LonoSync-Server/issues",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:app": "vite",
+    "start": "tsx src/index.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.app.json",
+    "cli:gc": "tsx src/cli/gc.ts",
+    "cli:recount": "tsx src/cli/recount.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "@fastify/compress": "^9.4.2",
+    "@fastify/jwt": "^10.2.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@radix-ui/react-label": "^2.1.21",
+    "@radix-ui/react-slot": "^1.5.4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/css-tree": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "css-tree": "^3.2.1",
+    "dompurify": "^3.5.2",
+    "hash-wasm": "^4.13.0",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.95.0",
+    "lz-string": "1.5.0",
+    "marked": "^18.4.4",
+    "mermaid": "^13.0.0",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "lodash-es": "^4.18.1",
+    "@excalidraw/excalidraw": {
+      "nanoid": "^3.3.20"
+    },
+    "@excalidraw/mermaid-to-excalidraw": {
+      "nanoid": "^5.1.16",
+      "@mermaid-js/parser": "^1.2.1",
+      "katex": "^0.19.1"
+    }
+  }
+}
