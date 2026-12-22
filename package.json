@@ -25,7 +25,7 @@
     "cli:recount": "tsx src/cli/recount.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1188.0",
+    "@aws-sdk/client-s3": "^3.1194.0",
     "@fastify/compress": "^9.3.1",
     "@fastify/jwt": "^10.2.9",
     "@fastify/rate-limit": "^11.3.0",
