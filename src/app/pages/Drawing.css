@@ -1,0 +1,26 @@
+.drawing-view { position: relative; height: 100%; }
+.drawing-view .zoom-actions { anchor-name: --drawing-zoom; }
+.drawing-theme {
+  position: absolute;
+  z-index: 3;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: .5rem;
+  cursor: pointer;
+  color: #1b1b1f;
+  background: #ececf4;
+}
+@supports (bottom: anchor(top)) {
+  .drawing-theme {
+    position-anchor: --drawing-zoom;
+    left: anchor(left, max(1rem, env(safe-area-inset-left)));
+    bottom: calc(anchor(top, calc(3.25rem + env(safe-area-inset-bottom))) + .5rem);
+  }
+}
+.drawing-view[data-theme="dark"] .drawing-theme { color: #eee; background: #26262c; }
+.drawing-theme:hover { filter: brightness(.88); }
+.drawing-theme:focus-visible { outline: 2px solid #9185ff; outline-offset: 2px; }

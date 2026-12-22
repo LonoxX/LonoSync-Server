@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lonosync-env-secret"
+description = "LonoSync generated credentials"
+regex = '''(?m)^(?:JWT_SECRET|POSTGRES_PASSWORD|S3_SECRET_KEY)=([a-fA-F0-9]{48,96})$'''
+secretGroup = 1
+
